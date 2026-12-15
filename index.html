@@ -10,7 +10,7 @@
   --bg:#F6F7F9; --act:#F3F4F6;
   --obr:#B42318; --obr-bg:#FDE8E7; --cond:#8A5A00; --cond-bg:#FFF4D6; --rec:#1D5FA8; --rec-bg:#E6F0FB;
   --g:#E8501E; --c:#2E7D5B; --gc:#6B4FBB;
-  --lw:clamp(640px,47vw,1000px);
+  --lw:clamp(740px,54vw,1150px);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -18,6 +18,8 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Aria
 .bar{height:4px;background:var(--orange);flex:0 0 auto}
 header.top{background:#fff;border-bottom:1px solid var(--line);flex:0 0 auto;padding:0 20px}
 .hd{display:flex;align-items:flex-end;gap:16px;padding:10px 0 0;flex-wrap:wrap}
+.logo{height:56px;width:auto;flex:0 0 auto;align-self:center;margin-right:4px}
+@media (max-width:1560px){.logo{height:44px}}
 .brand small{display:block;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .brand h1{margin:2px 0 0;font-size:20px;line-height:1.2}
 .brand h1 span{color:var(--orange)}
@@ -54,17 +56,38 @@ button.pri:hover{background:var(--orange-d)}
 .dm+.lb2{position:absolute;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:var(--ink);white-space:nowrap}
 .dm.big{width:18px;height:18px;background:var(--orange)}
 .nota{font-size:12px;color:var(--muted);flex:1 1 300px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* agenda das reuniões */
+.ag{font:inherit;font-size:12px;padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:#fff;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ag:hover{border-color:var(--ink)}
+.ag.vazio{color:var(--muted);border-style:dashed;background:transparent}
+.ag.out{border-color:var(--obr);color:var(--obr);background:var(--obr-bg)}
+.ag.base{border-color:#9DB8DA}
+.agc{font-size:11.5px;color:var(--muted);font-weight:500;white-space:nowrap}
+.agc b{color:var(--ink)}
+.agp{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translate(-50%,-50%);z-index:4}
+.agp.out{border-color:var(--obr)}
+.pop{position:fixed;z-index:50;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:14px;width:300px}
+.pop b{display:block;font-size:13px;margin-bottom:2px}
+.pop .sub{margin-bottom:10px}
+.pop .f{display:flex;gap:8px;margin-bottom:8px}
+.pop .f label{flex:1;display:flex;flex-direction:column;font-size:11px;color:var(--muted);gap:3px}
+.pop .f input{width:100%}
+.pop .warn{font-size:12px;color:var(--obr);min-height:16px;margin-bottom:8px}
+.pop .btns{display:flex;gap:6px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 /* grade: coluna fixa (EAP) + linha do tempo com rolagem própria */
 #grid{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:#fff}
 .row{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);border-bottom:1px solid var(--line)}
-.L{display:grid;grid-template-columns:54px minmax(0,1fr) 100px 92px 74px 74px 42px;align-items:center;border-right:2px solid #D5D9DE;min-width:0}
+.L{display:grid;grid-template-columns:52px minmax(0,1fr) 96px 64px 120px 40px 156px;align-items:center;border-right:2px solid #D5D9DE;min-width:0}
 .L>div{padding:6px 8px;min-width:0}
 .R{overflow:hidden;position:relative;min-width:0;cursor:grab}
 .R.drag{cursor:grabbing}
 .track{position:relative;height:100%;min-height:30px;width:var(--tw);transform:translateX(calc(var(--sx,0) * -1px));
   background-image:repeating-linear-gradient(90deg,#E6E9ED 0 1px,transparent 1px calc(var(--pd)*5px),#F5F6F8 calc(var(--pd)*5px) calc(var(--pd)*7px))}
 #head{flex:0 0 auto}
-#head .row{background:var(--ink);color:#fff;font-size:12px;font-weight:600;border-bottom:0}
+#head .row{background:var(--orange);color:#fff;font-size:12px;font-weight:700;border-bottom:0;box-shadow:0 2px 0 var(--orange-d)}
+#head .L{background:var(--orange-d);border-right-color:#A8350C}
+#head .R{background:var(--orange)}
 #head .L>div{padding:8px}
 #head .R{cursor:default}
 #head .track{background:none;height:42px}
@@ -84,6 +107,12 @@ button.pri:hover{background:var(--orange-d)}
 .row.tk .nm{padding-left:46px}
 .row.at .nm{padding-left:24px}
 .nm{display:flex;align-items:flex-start;gap:6px}
+.row.tk .L{background:#F4F6F8}
+.row.tk .R{background:#fff}
+.row.at .L{background:#E7EAEE}
+.row.at .R{background:#F6F7F9}
+.row.et .L{background:#FAD9C9}
+.row.et .R{background:#FEF2EC}
 .tw{flex:0 0 16px;height:16px;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s;color:var(--muted);font-size:11px;margin-top:2px}
 .open .nm .tw{transform:rotate(90deg)}
 .tag{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:10px;margin-left:6px;vertical-align:1px;white-space:nowrap}
@@ -103,8 +132,8 @@ button.pri:hover{background:var(--orange-d)}
 .gb .lb{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);white-space:nowrap;font-weight:500}
 .today{position:absolute;top:0;bottom:0;width:2px;background:#1F2328;opacity:.45;z-index:2}
 .th-m,.th-w{position:absolute;white-space:nowrap}
-.th-m{top:3px;font-size:11.5px;font-weight:700;color:#fff;padding-left:5px;border-left:1px solid #6B737C;height:38px}
-.th-w{top:22px;font-size:10.5px;color:#AEB4BB;font-weight:500;padding-left:3px}
+.th-m{top:3px;font-size:11.5px;font-weight:700;color:#fff;padding-left:5px;border-left:1px solid rgba(255,255,255,.55);height:38px}
+.th-w{top:22px;font-size:10.5px;color:#FFE1D4;font-weight:500;padding-left:3px}
 
 @media (max-width:1560px){
   .kpi{padding:2px 8px;min-width:0}.kpi b{font-size:14px}.kpi span{font-size:10.5px}
@@ -112,12 +141,17 @@ button.pri:hover{background:var(--orange-d)}
   .kpi:has(#kTar),.kpi:has(#kObr){display:none}
   input[type=search]{min-width:150px}
   .lblEsc{display:none!important}
+  .legend{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+  .legend>span{flex:0 0 auto}
+  .legend>.nota{flex:1 1 0}
+  .tools{gap:6px}
 }
 @media (max-width:900px){
   :root{--lw:100%}
   .R,#foot{display:none}
   .L{grid-template-columns:48px minmax(0,1fr) 92px 74px;border-right:0}
-  .L>div:nth-child(4),.L>div:nth-child(5),.L>div:nth-child(7){display:none}
+  .L{grid-template-columns:44px minmax(0,1fr) 112px 128px!important}
+  .L>div:nth-child(3),.L>div:nth-child(4),.L>div:nth-child(6){display:none}
   body{overflow:auto;height:auto;display:block}
   #grid,#body{overflow:visible}
   .kpis{margin-left:0}
@@ -134,8 +168,9 @@ button.pri:hover{background:var(--orange-d)}
 <div class="bar"></div>
 <header class="top">
   <div class="hd">
+    <img class="logo" src="logo-grv.png" alt="GRV Software" width="187" height="56">
     <div class="brand">
-      <small>GRV Software · Metodologia de implantação</small>
+      <small>Metodologia de implantação</small>
       <h1>Cronograma de Implantação · <span>GRV MAX ERP</span> · <span id="cTit" style="color:var(--ink)"></span></h1>
       <div class="csub" id="cSub"></div>
       <div class="tabs" id="tabs"></div>
@@ -162,6 +197,8 @@ button.pri:hover{background:var(--orange-d)}
     <label class="lblEsc">Escala</label>
     <div class="seg" id="zoom"><button data-z="28">Dia</button><button data-z="12">Semana</button><button data-z="4">Mês</button><button data-z="fit">Ajustar</button></div>
     <button id="bHoje" title="Rolar a linha do tempo até hoje">Hoje</button>
+    <button id="bShare" title="Copiar um link com a agenda de reuniões deste cronograma">Compartilhar agenda</button>
+    <button id="bIcs" title="Baixar as reuniões agendadas para importar no Outlook ou Google Agenda">Agenda (.ics)</button>
     <button id="bPrint">Imprimir</button>
   </div>
   <div class="legend">
@@ -177,6 +214,12 @@ button.pri:hover{background:var(--orange-d)}
   </div>
 </header>
 
+<div id="agPop" class="pop" hidden>
+  <b id="agT"></b><div class="sub" id="agP"></div>
+  <div class="f"><label>Data<input type="date" id="agD"></label><label>Hora<input type="time" id="agH" step="900"></label></div>
+  <div class="warn" id="agW"></div>
+  <div class="btns"><button id="agClr">Limpar</button><button id="agCan">Cancelar</button><button id="agOk" class="pri">Salvar</button></div>
+</div>
 <section id="grid">
   <div id="head"></div>
   <div id="body"></div>
@@ -290,8 +333,9 @@ function render(){
   grid.style.setProperty('--pd',T.pd);grid.style.setProperty('--tw',T.w+'px');
   document.querySelectorAll('#zoom button').forEach(bt=>bt.classList.toggle('on',bt.dataset.z===state.zoom));
 
-  head.innerHTML=row('th','<div>Código</div><div>Etapa / Atividade / Tarefa</div><div>Responsável</div><div class="c">Criticidade</div><div>Início</div><div>Fim</div><div class="r">Dias</div>',timelineHeader());
-  const tl=todayLine(),lab={OBR:'Obrigatória',COND:'Condicional',REC:'Recomendada'};
+  head.innerHTML=row('th','<div>Código</div><div>Etapa / Atividade / Tarefa</div><div>Responsável</div><div class="c">Critic.</div><div>Período</div><div class="r">Dias</div><div>Reunião / agendamento</div>',timelineHeader());
+  TK={};
+  const tl=todayLine(),lab={OBR:'Obrigatória',COND:'Condicional',REC:'Recomendada'},labS={OBR:'Obrig.',COND:'Cond.',REC:'Rec.'};
   let h='',nT=0,nO=0;
   ets.forEach(e=>{
     const okRC=t=>(!v.fr||t.resp===v.fr)&&(!v.fc||t.crit===v.fc);
@@ -302,20 +346,20 @@ function render(){
     const eo=filt||state.open.has(e.n),nTar=e.ativ.reduce((s,a)=>s+a.tarefas.length,0),cod=e.cod;
     const pd=e.ativ.reduce((s,a)=>s+a.tarefas.reduce((q,t)=>q+presDias(t),0),0);
     h+=row('et'+(eo?' open':''),
-      `<div class="code">${cod}</div><div class="nm"><span class="tw">▶</span><span>${esc(e.nome)}<span class="tag et">${e.tipo}</span>${e.abr==='Opcional'?'<span class="tag op">Opcional</span>':''}<span class="sub">${e.ativ.length} atividades · ${nTar} tarefas${e.fixo?' · data fixa':CR.corridas?' · semanas '+e.semana+(e.semanas>1?' a '+(e.semana+e.semanas-1):''):''}${pd?' · '+pd+' dia'+(pd>1?'s':'')+' presencia'+(pd>1?'is':'l'):''}</span></span></div><div></div><div></div><div class="num">${fmt(e.ini)}</div><div class="num">${fmt(e.fim)}</div><div class="num r">${e.dias}</div>`,
+      `<div class="code">${cod}</div><div class="nm"><span class="tw">▶</span><span>${esc(e.nome)}<span class="tag et">${e.tipo}</span>${e.abr==='Opcional'?'<span class="tag op">Opcional</span>':''}<span class="sub">${e.ativ.length} atividades · ${nTar} tarefas${e.fixo?' · data fixa':CR.corridas?' · semanas '+e.semana+(e.semanas>1?' a '+(e.semana+e.semanas-1):''):''}${pd?' · '+pd+' dia'+(pd>1?'s':'')+' presencia'+(pd>1?'is':'l'):''}</span></span></div><div></div><div></div><div class="num">${per(e.ini,e.fim)}</div><div class="num r">${e.dias}</div><div>${agCount(e.n,e.ativ)}</div>`,
       tl+bar(e.ini,e.fim,cod+' · '+esc(e.nome))+e.ativ.flatMap(a=>a.tarefas).filter(t=>t.flag==='M'&&t.fim).map(t=>`<div class="dm" style="left:${X(t.fim)+T.pd/2}px" title="${esc(t.nome)} · ${fmt(t.fim)}"></div>`).join(''), `data-e="${e.n}" title="${esc(e.obj)}"`);
     if(!eo)return;
     ativs.forEach(({a,ai,ts})=>{
       const key=e.n+'.'+(ai+1),ak=e.cod.replace(/^0/,'')+'.'+(ai+1),ao=filt||state.openA.has(key);
       h+=row('at'+(ao?' open':''),
-        `<div class="code">${ak}</div><div class="nm"><span class="tw">▶</span><span>${esc(a.nome)}<span class="sub">Entregável: ${esc(a.entregavel)}</span></span></div><div></div><div></div><div class="num">${fmt(a.ini)}</div><div class="num">${fmt(a.fim)}</div><div class="num r">${a.dias}</div>`,
-        tl+bar(a.ini,a.fim,esc(a.nome)), `data-a="${key}"`);
+        `<div class="code">${ak}</div><div class="nm"><span class="tw">▶</span><span>${esc(a.nome)}<span class="sub">Entregável: ${esc(a.entregavel)}</span></span></div><div></div><div></div><div class="num">${per(a.ini,a.fim)}</div><div class="num r">${a.dias}</div><div>${agCount(e.n,[a],ai)}</div>`,
+        tl+bar(a.ini,a.fim,esc(a.nome))+a.tarefas.map((t,ti)=>agPoint(key+'.'+(ti+1),t)).join(''), `data-a="${key}"`);
       if(!ao)return;
       ts.forEach(({t,ti})=>{
         const tip=(t.tela&&t.tela!=='—'?'Tela no MAX: '+t.tela:'')+(t.obs?'\n'+t.obs:'');
         h+=row('tk '+RK(t.resp),
-          `<div class="code">${ak}.${ti+1}</div><div class="nm"><span>${esc(t.nome)}${t.flag==='P'?'<span class="tag pr">Presencial</span>':''}${t.flag==='OK'?'<span class="tag ok">Realizada</span>':''}${t.flag==='M'?'<span class="tag mk">Marco</span>':''}</span></div><div><span class="resp ${RK(t.resp)}">${respLabel(t.resp)}</span></div><div class="c"><span class="crit ${t.crit}">${lab[t.crit]}</span></div><div class="num">${fmt(t.ini)}</div><div class="num">${fmt(t.fim)}</div><div class="num r">${t.dias}</div>`,
-          tl+(t.flag==='M'?`<div class="dm big" style="left:${X(t.fim)+T.pd/2}px"></div><span class="lb2" style="left:${X(t.fim)+T.pd/2+14}px">${esc(t.nome)} · ${fmt(t.fim)}</span>`:bar(t.ini,t.fim)), `title="${esc(tip)}"`);
+          `<div class="code">${ak}.${ti+1}</div><div class="nm"><span>${esc(t.nome)}${t.flag==='P'?'<span class="tag pr">Presencial</span>':''}${t.flag==='OK'?'<span class="tag ok">Realizada</span>':''}${t.flag==='M'?'<span class="tag mk">Marco</span>':''}</span></div><div><span class="resp ${RK(t.resp)}">${respLabel(t.resp)}</span></div><div class="c"><span class="crit ${t.crit}" title="${lab[t.crit]}">${labS[t.crit]}</span></div><div class="num">${per(t.ini,t.fim)}</div><div class="num r">${t.dias}</div><div>${agCell(key+'.'+(ti+1),t,ak+'.'+(ti+1))}</div>`,
+          tl+(t.flag==='M'?`<div class="dm big" style="left:${X(t.fim)+T.pd/2}px"></div><span class="lb2" style="left:${X(t.fim)+T.pd/2+14}px">${esc(t.nome)} · ${fmt(t.fim)}</span>`:bar(t.ini,t.fim))+agPoint(key+'.'+(ti+1),t), `title="${esc(tip)}"`);
       });
     });
   });
@@ -327,8 +371,84 @@ function render(){
   $('kSem').textContent=CR.corridas?Math.max(...ets.map(e=>e.fixo?0:e.semana+e.semanas-1)):Math.ceil((fim-ini)/DAY/7);$('kTar').textContent=nT;$('kObr').textContent=nO;
   const marcos=ets.flatMap(e=>e.ativ.flatMap(a=>a.tarefas)).filter(t=>t.flag==='M'&&!/reuni/i.test(t.nome));
   const pres=ets.reduce((s,e)=>s+e.ativ.reduce((q,a)=>q+a.tarefas.reduce((r,t)=>r+presDias(t),0),0),0);
-  $('kExtra').innerHTML=marcos.map(t=>`<div class="kpi" style="border-color:var(--ink)"><b>${fmt(t.fim)}</b><span>${/termo/i.test(t.nome)?'termo de conclusão':/go live/i.test(t.nome)?'Go Live':esc(t.nome)}</span></div>`).join('')+(pres?`<div class="kpi"><b>${pres}</b><span>dias presenciais</span></div>`:'');
+  $('kExtra').innerHTML=marcos.map(t=>`<div class="kpi" style="border-color:var(--ink)"><b>${fmt(t.fim)}</b><span>${/termo/i.test(t.nome)?'termo de conclusão':/go live/i.test(t.nome)?'Go Live':esc(t.nome)}</span></div>`).join('')+(pres?`<div class="kpi"><b>${pres}</b><span>dias presenciais</span></div>`:'')+`<div class="kpi"><b>${agTot(ets)}</b><span>reuniões agendadas</span></div>`;
 }
+
+
+// ---------- agenda de reuniões / realização das tarefas
+let TK={},AG={},agKey=null;
+const WD=['dom','seg','ter','qua','qui','sex','sáb'];
+const per=(a,b)=>a.getFullYear()===b.getFullYear()?`${String(a.getDate()).padStart(2,'0')}/${String(a.getMonth()+1).padStart(2,'0')} – ${fmt(b)}`:`${fmt(a)} – ${fmt(b)}`;
+const agBase=()=>CR.agenda||{};
+function agLoad(){try{AG=JSON.parse(localStorage.getItem('agenda_'+CID)||'{}')}catch(e){AG={}}}
+function agSave(){try{localStorage.setItem('agenda_'+CID,JSON.stringify(AG))}catch(e){}}
+function agGet(k){return k in AG?AG[k]:agBase()[k]||''}
+function agDate(v){const [d,h]=v.split('T');const x=parse(d);if(h){const [hh,mm]=h.split(':');x.setHours(+hh,+mm)}return x}
+function agFora(v,t){const d=parse(v.split('T')[0]);return d<t.ini||d>t.fim}
+function agTxt(v){const d=agDate(v);return `${WD[d.getDay()]} ${fmt(d)} · ${v.split('T')[1]||'--:--'}`}
+function agCell(k,t,cod){
+  TK[k]={t,cod};const v=agGet(k);
+  if(!v)return `<button class="ag vazio" data-ag="${k}" title="Agendar a reunião ou a realização desta tarefa">+ agendar</button>`;
+  const fora=agFora(v,t);
+  return `<button class="ag${fora?' out':''}${!(k in AG)?' base':''}" data-ag="${k}" title="${fora?'Fora do período da tarefa. ':''}Clique para alterar">${agTxt(v)}</button>`;
+}
+function agPoint(k,t){const v=agGet(k);if(!v)return '';const d=parse(v.split('T')[0]);if(d<T.a||d>T.b)return '';
+  return `<div class="agp${agFora(v,t)?' out':''}" style="left:${X(d)+T.pd/2}px" title="${esc(t.nome)} · ${agTxt(v)}"></div>`}
+function agCount(en,ativs,ai0){let n=0,s=0;ativs.forEach((a,i)=>a.tarefas.forEach((t,ti)=>{n++;if(agGet(en+'.'+((ai0??i)+1)+'.'+(ti+1)))s++}));
+  return `<span class="agc"><b>${s}</b>/${n} agendadas</span>`}
+function agTot(ets){let s=0,n=0;ets.forEach(e=>e.ativ.forEach((a,ai)=>a.tarefas.forEach((t,ti)=>{n++;if(agGet(e.n+'.'+(ai+1)+'.'+(ti+1)))s++})));return `${s}/${n}`}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+const pop=$('agPop');
+function agAviso(){const k=agKey;if(!k)return;const t=TK[k].t,d=$('agD').value;
+  $('agW').textContent=d&&agFora(d,t)?'Atenção: a data está fora do período da tarefa ('+per(t.ini,t.fim)+').':''}
+function abrirAgenda(k,btn){
+  agKey=k;const {t,cod}=TK[k];const v=agGet(k);
+  $('agT').textContent=cod+' · '+t.nome;$('agP').textContent='Período: '+per(t.ini,t.fim)+' · '+respLabel(t.resp);
+  $('agD').value=v?v.split('T')[0]:iso(t.ini);$('agH').value=v?(v.split('T')[1]||''):'09:00';
+  $('agD').min=iso(t.ini);$('agD').max=iso(t.fim);
+  pop.hidden=false;const r=btn.getBoundingClientRect();
+  let left=Math.min(r.left,window.innerWidth-pop.offsetWidth-10),top=r.bottom+6;
+  if(top+pop.offsetHeight>window.innerHeight-10)top=r.top-pop.offsetHeight-6;
+  pop.style.left=Math.max(10,left)+'px';pop.style.top=Math.max(10,top)+'px';agAviso();agAberto=Date.now();$('agD').focus({preventScroll:true});
+}
+function fecharAgenda(){pop.hidden=true;agKey=null}
+$('agD').oninput=agAviso;
+$('agOk').onclick=()=>{const d=$('agD').value;if(!d){toast('Informe a data');return}AG[agKey]=d+'T'+($('agH').value||'09:00');agSave();fecharAgenda();render()};
+$('agClr').onclick=()=>{AG[agKey]='';agSave();fecharAgenda();render()};
+$('agCan').onclick=fecharAgenda;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharAgenda();if(e.key==='Enter'&&!pop.hidden)$('agOk').click()});
+document.addEventListener('mousedown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest('[data-ag]'))fecharAgenda()});
+let agAberto=0;body.addEventListener('scroll',()=>{if(!pop.hidden&&Date.now()-agAberto>500)fecharAgenda()});
+// compartilhar: link com a agenda codificada no endereço
+const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+$('bShare').onclick=async()=>{
+  const cur={...agBase(),...AG};Object.keys(cur).forEach(k=>{if(!cur[k])delete cur[k]});
+  const u=new URL(location);u.search='';u.searchParams.set('c',CID);u.searchParams.set('inicio',$('inicio').value);u.hash='ag='+b64e(JSON.stringify(cur));
+  try{await navigator.clipboard.writeText(u.toString());toast('Link com a agenda copiado ('+Object.keys(cur).length+' agendamentos)')}
+  catch(e){prompt('Copie o link da agenda:',u.toString())}
+};
+function agDoLink(){
+  if(!location.hash.startsWith('#ag='))return;
+  try{const m=JSON.parse(b64d(location.hash.slice(4)));AG={...AG,...m};agSave();toast('Agenda recebida pelo link: '+Object.keys(m).length+' agendamentos')}catch(e){toast('Não foi possível ler a agenda do link')}
+  history.replaceState(null,'',location.pathname+location.search);
+}
+// calendário .ics (Outlook, Google Agenda)
+$('bIcs').onclick=()=>{
+  const p=n=>String(n).padStart(2,'0'),dt=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GRV Software//Cronograma MAX ERP//PT-BR','CALSCALE:GREGORIAN'];let n=0;
+  const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  EAP.forEach(e=>e.ativ.forEach((a,ai)=>a.tarefas.forEach((t,ti)=>{
+    const k=e.n+'.'+(ai+1)+'.'+(ti+1),v=agGet(k);if(!v)return;n++;
+    const ini=agDate(v),fim=new Date(ini.getTime()+(t.flag==='P'?7*60:50)*60000),cod=e.cod.replace(/^0/,'')+'.'+(ai+1)+'.'+(ti+1);
+    L.push('BEGIN:VEVENT','UID:'+CID+'-'+k+'@cronograma-grvmaxerp','DTSTAMP:'+dt(new Date()),'DTSTART;TZID=America/Sao_Paulo:'+dt(ini),'DTEND;TZID=America/Sao_Paulo:'+dt(fim),
+      'SUMMARY:'+icsEsc(CR.titulo+' · '+cod+' '+t.nome),'DESCRIPTION:'+icsEsc(e.nome+' › '+a.nome+'\nPeríodo: '+per(t.ini,t.fim)+'\nResponsável: '+respLabel(t.resp)+(t.tela&&t.tela!=='—'?'\nTela no MAX: '+t.tela:'')),
+      (t.flag==='P'?'LOCATION:'+icsEsc('Presencial · '+CR.cliente):'LOCATION:Online'),'END:VEVENT');
+  })));
+  L.push('END:VCALENDAR');
+  if(!n){toast('Nenhuma reunião agendada neste cronograma');return}
+  const blob=new Blob([L.join('\r\n')],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='agenda-'+CID+'.ics';a.click();toast(n+' reuniões exportadas');
+};
 
 // rolagem horizontal exclusiva da linha do tempo (barra no rodapé, roda do mouse com Shift, trackpad ou arrastar)
 function maxSx(){return Math.max(0,T.w-hs.clientWidth)}
@@ -347,6 +467,7 @@ window.addEventListener('pointerup',()=>{if(!drag)return;drag.el.classList.remov
 // expandir / recolher
 body.addEventListener('click',ev=>{
   if(justDragged)return;
+  const ab=ev.target.closest('[data-ag]');if(ab){ev.stopPropagation();abrirAgenda(ab.dataset.ag,ab);return}
   const r=ev.target.closest('.row');if(!r)return;
   if(r.dataset.e){const n=Number(r.dataset.e);state.open.has(n)?state.open.delete(n):state.open.add(n)}
   else if(r.dataset.a){const k=r.dataset.a;state.openA.has(k)?state.openA.delete(k):state.openA.add(k)}
@@ -375,7 +496,7 @@ function selecionar(id){
   $('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===id));
   document.title='Cronograma · '+CR.titulo+' · GRV MAX ERP';
   const u=new URL(location);u.searchParams.set('c',id);u.searchParams.delete('inicio');history.replaceState(null,'',u);
-  load();URL0.delete('inicio');recalc();save();
+  load();agLoad();agDoLink();URL0.delete('inicio');recalc();save();
 }
 $('tabs').innerHTML=Object.entries(CRONOS).map(([k,c])=>`<button data-c="${k}">${c.titulo}</button>`).join('');
 $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.c!==CID)selecionar(b.dataset.c)});
