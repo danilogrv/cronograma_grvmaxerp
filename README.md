@@ -1,11 +1,13 @@
 # Cronograma de Implantação · GRV MAX ERP
 
-Cronograma web da Estrutura Analítica do Projeto (EAP) de implantação do GRV MAX ERP:
-22 etapas/módulos, 62 atividades e 228 tarefas, com período, datas e responsável.
+Página única com dois cronogramas, alternados pelas abas no topo:
 
-- Etapas e atividades expandem e recolhem com um clique.
-- A data de início recalcula todas as datas em dias úteis (sem fins de semana e feriados nacionais).
-  Também é possível abrir com `?inicio=AAAA-MM-DD` no endereço.
-- Filtros por responsável, criticidade, busca e opção de ocultar os módulos opcionais.
+- **Modelo Padrão**: EAP da metodologia GRV (22 etapas/módulos, 62 atividades, 228 tarefas), datas em dias úteis a partir da data de início.
+- **FEP Usinagem**: 6 fases + trilha paralela de sensores IoT, 24 semanas corridas a partir da 1ª reunião da Consultoria Digital, Go Live no fim da semana 12, termo de conclusão no fim da semana 24 e 11 dias presenciais.
+
+Recursos: coluna da EAP fixa à esquerda, linha do tempo com rolagem horizontal própria (barra no rodapé, arrastar, trackpad ou Shift + roda),
+escala Dia / Semana / Mês / Ajustar, expandir e recolher etapas e atividades, filtros por responsável, criticidade e busca, e feriados nacionais.
+
+Links diretos: `?c=padrao` ou `?c=fep`, com `&inicio=AAAA-MM-DD` opcional.
 
 Página: https://danilogrv.github.io/cronograma_grvmaxerp/
